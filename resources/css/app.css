@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        @apply bg-clinic-bg text-clinic-text font-sans antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply text-clinic-heading font-heading tracking-tight;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+        @apply text-clinic-muted;
+        opacity: 1;
+    }
+
+    /* Consistent keyboard-focus ring everywhere, without showing it on mouse clicks. */
+    :focus-visible {
+        @apply outline-none ring-2 ring-clinic-accent-ring ring-offset-2 ring-offset-clinic-surface;
+    }
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+@layer components {
+    /* ---------- Surfaces ---------- */
+    .clinic-card {
+        @apply bg-clinic-surface rounded-xl shadow-card border border-clinic-border/70;
+    }
+
+    .clinic-card-interactive {
+        @apply clinic-card hover:shadow-card-hover transition-shadow;
+    }
+
+    /* ---------- Buttons ----------
+       Usage: class="btn btn-primary"  /  class="btn btn-sm btn-ghost"
+       These replace the ~40 hand-written button class strings in the views. */
+    .btn {
+        @apply inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg
+               text-sm font-semibold whitespace-nowrap transition-colors
+               disabled:opacity-50 disabled:pointer-events-none;
+    }
+
+    .btn-sm {
+        @apply px-3 py-1.5 text-xs rounded-lg;
+    }
+
+    .btn-primary {
+        @apply bg-clinic-accent text-white hover:bg-clinic-accent-hover shadow-sm;
+    }
+
+    .btn-secondary {
+        @apply bg-clinic-surface text-clinic-text border border-clinic-border hover:bg-slate-50 hover:text-clinic-heading;
+    }
+
+    .btn-outline-accent {
+        @apply border border-clinic-accent text-clinic-accent hover:bg-clinic-accent-soft;
+    }
+
+    .btn-success {
+        @apply bg-clinic-success text-white hover:brightness-95 shadow-sm;
+    }
+
+    .btn-danger {
+        @apply bg-clinic-danger text-white hover:brightness-95 shadow-sm;
+    }
+
+    .btn-ghost {
+        @apply text-clinic-text hover:bg-slate-100 hover:text-clinic-heading;
+    }
+
+    /* ---------- Forms ---------- */
+    .clinic-label {
+        @apply block text-xs font-semibold uppercase tracking-wide text-clinic-muted mb-1;
+    }
+
+    .clinic-input {
+        @apply w-full rounded-lg border-clinic-border bg-clinic-surface text-sm text-clinic-heading
+               shadow-sm focus:border-clinic-accent focus:ring-clinic-accent;
+    }
+
+    /* ---------- Table primitives (used by <x-table>) ---------- */
+    .clinic-th {
+        @apply px-5 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-clinic-muted;
+    }
+
+    .clinic-td {
+        @apply px-5 py-3 align-middle text-clinic-text;
+    }
+
+    .clinic-td-strong {
+        @apply clinic-td font-medium text-clinic-heading;
+    }
+
+    /* ---------- Links ---------- */
+    .link-accent {
+        @apply font-medium text-clinic-accent hover:text-clinic-accent-hover hover:underline;
+    }
+
+    /* Dual-currency figure: USD primary, riel secondary. */
+    .money-primary {
+        @apply font-medium text-clinic-heading tabular-nums;
+    }
+
+    .money-secondary {
+        @apply text-xs text-clinic-muted tabular-nums;
+    }
+}
+
+@media print {
+
+    aside,
+    header,
+    nav,
+    .print\:hidden {
+        display: none !important;
+    }
+
+    main {
+        padding: 0 !important;
+    }
+
+    body {
+        background: #fff !important;
+    }
+
+    .clinic-card {
+        box-shadow: none !important;
+        border: none !important;
+    }
+}
